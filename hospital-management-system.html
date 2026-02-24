@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare HMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-dark: #1d4ed8;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --orange: #ea580c;
+  --orange-light: #fff7ed;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --white: #ffffff;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',sans-serif; background:var(--gray-50); color:var(--gray-900); font-size:14px; }
+
+/* ── PAGES ── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ── LOGIN PAGE ── */
+#loginPage {
+  min-height:100vh;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #0ea5e9 100%);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+}
+
+.login-card {
+  background:var(--white);
+  border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  width:100%;
+  max-width:420px;
+  overflow:hidden;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.login-header {
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  padding:32px;
+  text-align:center;
+  color:white;
+}
+
+.login-header .logo {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:4px;
+}
+
+.login-header p { opacity:0.8; font-size:13px; }
+
+.login-body { padding:32px; }
+
+.role-selector {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:24px;
+}
+
+.role-btn {
+  padding:10px 6px;
+  border:2px solid var(--gray-200);
+  border-radius:var(--radius-sm);
+  background:var(--white);
+  cursor:pointer;
+  text-align:center;
+  transition:all 0.2s;
+  font-family:'Nunito',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  color:var(--gray-500);
+}
+
+.role-btn.active {
+  border-color:var(--blue);
+  background:var(--blue-light);
+  color:var(--blue);
+}
+
+.role-btn .role-icon { font-size:22px; display:block; margin-bottom:4px; }
+
+.form-group { margin-bottom:16px; }
+.form-label { display:block; font-weight:600; margin-bottom:6px; color:var(--gray-700); font-size:13px; }
+
+.form-input {
+  width:100%; padding:11px 14px;
+  border:2px solid var(--gray-200);
+  border-radius:var(--radius-sm);
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  transition:border-color 0.2s;
+  outline:none;
+  background:var(--gray-50);
+}
+
+.form-input:focus { border-color:var(--blue); background:var(--white); }
+
+.hint-box {
+  background:var(--blue-light);
+  border:1px solid #bfdbfe;
+  border-radius:var(--radius-sm);
+  padding:12px;
+  margin-bottom:16px;
+  font-size:12px;
+  color:#1e40af;
+  line-height:1.6;
+}
+
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:11px 20px;
+  border:none; border-radius:var(--radius-sm);
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:700;
+  cursor:pointer; transition:all 0.2s;
+}
+
+.btn-primary { background:var(--blue); color:white; width:100%; padding:13px; font-size:15px; }
+.btn-primary:hover { background:var(--blue-dark); transform:translateY(-1px); }
+.btn-sm { padding:7px 14px; font-size:13px; }
+.btn-green { background:var(--green); color:white; }
+.btn-green:hover { background:#15803d; }
+.btn-orange { background:var(--orange); color:white; }
+.btn-orange:hover { background:#c2410c; }
+.btn-red { background:var(--red); color:white; }
+.btn-red:hover { background:#b91c1c; }
+.btn-ghost { background:var(--gray-100); color:var(--gray-700); }
+.btn-ghost:hover { background:var(--gray-200); }
+.btn-outline { background:white; color:var(--blue); border:2px solid var(--blue); }
+.btn-outline:hover { background:var(--blue-light); }
+
+/* ── APP LAYOUT ── */
+#appPage { display:flex; min-height:100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width:240px;
+  background: linear-gradient(180deg, #1e3a5f 0%, #1e40af 100%);
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  position:fixed; top:0; left:0; bottom:0;
+  z-index:100;
+  transition:transform 0.3s;
+}
+
+.sidebar-brand {
+  padding:24px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand .brand-name {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:white;
+}
+
+.sidebar-brand .brand-sub {
+  font-size:11px;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.sidebar-user {
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; gap:12px;
+}
+
+.user-avatar {
+  width:38px; height:38px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.user-name { font-weight:700; color:white; font-size:13px; }
+.user-role-badge {
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:100px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.badge-admin { background:#f59e0b; color:#7c2d12; }
+.badge-doctor { background:#34d399; color:#065f46; }
+.badge-patient { background:#a78bfa; color:#4c1d95; }
+
+.sidebar-nav { flex:1; padding:12px 0; overflow-y:auto; }
+
+.nav-section-label {
+  padding:8px 20px 4px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+}
+
+.nav-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 20px;
+  color:rgba(255,255,255,0.65);
+  cursor:pointer;
+  transition:all 0.2s;
+  border-left:3px solid transparent;
+  font-size:13px; font-weight:600;
+}
+
+.nav-item:hover { background:rgba(255,255,255,0.08); color:white; }
+.nav-item.active { background:rgba(255,255,255,0.12); color:white; border-left-color:#60a5fa; }
+.nav-item .nav-icon { font-size:18px; width:22px; flex-shrink:0; }
+
+.sidebar-footer {
+  padding:16px 20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.logout-btn {
+  display:flex; align-items:center; gap:10px;
+  color:rgba(255,255,255,0.55);
+  cursor:pointer;
+  font-size:13px; font-weight:600;
+  padding:8px;
+  border-radius:var(--radius-sm);
+  transition:all 0.2s;
+}
+
+.logout-btn:hover { color:white; background:rgba(255,255,255,0.08); }
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left:240px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.topbar {
+  background:var(--white);
+  border-bottom:1px solid var(--gray-200);
+  padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:50;
+}
+
+.topbar-title { font-size:20px; font-weight:800; color:var(--gray-900); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+
+.notif-btn {
+  width:38px; height:38px;
+  border-radius:50%;
+  background:var(--gray-100);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:18px;
+  border:none;
+  position:relative;
+}
+
+.notif-dot {
+  position:absolute; top:7px; right:7px;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--red);
+  border:2px solid white;
+}
+
+.content-area { padding:28px; flex:1; }
+
+/* ── VIEWS ── */
+.view { display:none; }
+.view.active { display:block; }
+
+/* ── STATS GRID ── */
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+  gap:16px;
+  margin-bottom:28px;
+}
+
+.stat-card {
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:16px;
+  animation:fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.stat-icon {
+  width:52px; height:52px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px;
+  flex-shrink:0;
+}
+
+.stat-val { font-size:26px; font-weight:800; color:var(--gray-900); }
+.stat-label { font-size:12px; color:var(--gray-500); font-weight:600; margin-top:2px; }
+
+/* ── CARD ── */
+.card {
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.card-header {
+  padding:18px 22px;
+  border-bottom:1px solid var(--gray-100);
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.card-title { font-size:16px; font-weight:800; color:var(--gray-900); }
+.card-body { padding:22px; }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x:auto; }
+
+table { width:100%; border-collapse:collapse; }
+th { padding:12px 14px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--gray-500); background:var(--gray-50); border-bottom:1px solid var(--gray-200); }
+td { padding:13px 14px; border-bottom:1px solid var(--gray-100); color:var(--gray-700); font-size:13px; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:var(--gray-50); }
+
+/* ── BADGE ── */
+.badge {
+  display:inline-flex; align-items:center;
+  padding:3px 10px;
+  border-radius:100px;
+  font-size:11px; font-weight:700;
+}
+
+.badge-green { background:var(--green-light); color:var(--green); }
+.badge-blue { background:var(--blue-light); color:var(--blue); }
+.badge-orange { background:var(--orange-light); color:var(--orange); }
+.badge-red { background:var(--red-light); color:var(--red); }
+.badge-gray { background:var(--gray-100); color:var(--gray-500); }
+.badge-purple { background:var(--purple-light); color:var(--purple); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:500;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+
+.modal-overlay.open { display:flex; }
+
+.modal {
+  background:var(--white);
+  border-radius:16px;
+  width:100%; max-width:500px;
+  max-height:90vh;
+  overflow-y:auto;
+  animation:slideUp 0.3s ease;
+  box-shadow:var(--shadow-lg);
+}
+
+.modal-header {
+  padding:22px 24px;
+  border-bottom:1px solid var(--gray-200);
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.modal-title { font-size:18px; font-weight:800; }
+
+.close-btn {
+  width:32px; height:32px;
+  border-radius:50%;
+  background:var(--gray-100);
+  border:none; cursor:pointer;
+  font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.2s;
+}
+
+.close-btn:hover { background:var(--gray-200); }
+
+.modal-body { padding:24px; }
+.modal-footer { padding:16px 24px; border-top:1px solid var(--gray-200); display:flex; gap:10px; justify-content:flex-end; }
+
+/* ── FORM GRID ── */
+.form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+select.form-input { cursor:pointer; }
+textarea.form-input { resize:vertical; min-height:80px; }
+
+/* ── ALERT ── */
+.alert {
+  padding:12px 16px;
+  border-radius:var(--radius-sm);
+  font-size:13px; font-weight:600;
+  margin-bottom:16px;
+  display:flex; align-items:flex-start; gap:8px;
+}
+
+.alert-success { background:var(--green-light); color:var(--green); border:1px solid #bbf7d0; }
+.alert-error { background:var(--red-light); color:var(--red); border:1px solid #fecaca; }
+.alert-info { background:var(--blue-light); color:var(--blue); border:1px solid #bfdbfe; }
+
+/* ── QUICK ACTIONS ── */
+.quick-actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+
+/* ── PRESCRIPTION VIEW ── */
+.rx-card {
+  border:2px solid var(--gray-200);
+  border-radius:var(--radius);
+  padding:24px;
+  background:white;
+  position:relative;
+}
+
+.rx-header {
+  display:flex; justify-content:space-between;
+  border-bottom:2px solid var(--gray-200);
+  padding-bottom:16px; margin-bottom:16px;
+}
+
+.rx-med-list { list-style:none; }
+.rx-med-list li {
+  padding:10px 14px;
+  background:var(--blue-light);
+  border-radius:var(--radius-sm);
+  margin-bottom:8px;
+  font-size:13px;
+  border-left:3px solid var(--blue);
+}
+
+/* ── INVOICE ── */
+.invoice-table td:last-child,
+.invoice-table th:last-child { text-align:right; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar { background:var(--gray-200); border-radius:100px; height:8px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:100px; transition:width 1s ease; }
+
+/* ── REDIS BADGE ── */
+.redis-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  background:#fff1f0; border:1px solid #ffa39e;
+  border-radius:100px;
+  padding:3px 10px;
+  font-size:11px; font-weight:700;
+  color:#cf1322;
+}
+
+.redis-dot { width:6px; height:6px; border-radius:50%; background:#cf1322; animation:pulse 1.5s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align:center; padding:50px 20px; color:var(--gray-400);
+}
+
+.empty-state .empty-icon { font-size:48px; margin-bottom:12px; }
+.empty-state p { font-size:14px; }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:24px; right:24px;
+  background:var(--gray-900); color:white;
+  padding:14px 20px;
+  border-radius:var(--radius-sm);
+  font-size:13px; font-weight:600;
+  z-index:1000;
+  transform:translateY(100px); opacity:0;
+  transition:all 0.3s ease;
+  max-width:320px;
+  display:flex; align-items:center; gap:8px;
+}
+
+.toast.show { transform:translateY(0); opacity:1; }
+.toast.success { background:#16a34a; }
+.toast.error { background:#dc2626; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main-content { margin-left:0; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .form-grid-2 { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════ LOGIN PAGE ═══════════════════════════ -->
+<div id="loginPage" class="page active">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">🏥 MediCare HMS</div>
+      <p>Hospital Management System</p>
+    </div>
+    <div class="login-body">
+      <p style="font-weight:700;margin-bottom:12px;color:var(--gray-700);">Login as:</p>
+      <div class="role-selector">
+        <button class="role-btn active" onclick="selectRole('admin',this)">
+          <span class="role-icon">👑</span>Admin
+        </button>
+        <button class="role-btn" onclick="selectRole('doctor',this)">
+          <span class="role-icon">🩺</span>Doctor
+        </button>
+        <button class="role-btn" onclick="selectRole('patient',this)">
+          <span class="role-icon">👤</span>Patient
+        </button>
+      </div>
+
+      <div class="hint-box" id="loginHint">
+        <strong>Admin Login:</strong><br>
+        Email: admin@medicare.com<br>
+        Password: admin123
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="loginEmail" value="admin@medicare.com" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="loginPassword" value="admin123" placeholder="Enter your password">
+      </div>
+      <div id="loginError" class="alert alert-error" style="display:none"></div>
+      <button class="btn btn-primary" onclick="doLogin()">🔐 Sign In Securely</button>
+
+      <p style="font-size:11px;color:var(--gray-400);text-align:center;margin-top:16px;">
+        🔒 Protected by JWT Authentication
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ APP PAGE ═══════════════════════════ -->
+<div id="appPage" class="page" style="display:none;flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-name">🏥 MediCare</div>
+      <div class="brand-sub">HMS v2.0</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">👑</div>
+      <div>
+        <div class="user-name" id="sidebarName">Admin User</div>
+        <span class="user-role-badge badge-admin" id="sidebarBadge">ADMIN</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="logout-btn" onclick="doLogout()">🚪 <span>Sign Out</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <span class="redis-badge"><span class="redis-dot"></span>Redis Cached</span>
+        <button class="notif-btn">🔔<span class="notif-dot"></span></button>
+      </div>
+    </div>
+
+    <div class="content-area" id="contentArea">
+      <!-- views injected here -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MODALS ═══════════════════════════ -->
+
+<!-- Book Appointment Modal -->
+<div class="modal-overlay" id="appointmentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📅 Book Appointment</div>
+      <button class="close-btn" onclick="closeModal('appointmentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Select Doctor</label>
+        <select class="form-input" id="apptDoctor">
+          <option value="Dr. Sarah Johnson">Dr. Sarah Johnson — Cardiologist</option>
+          <option value="Dr. Michael Chen">Dr. Michael Chen — Neurologist</option>
+          <option value="Dr. Emily Davis">Dr. Emily Davis — Pediatrician</option>
+          <option value="Dr. James Wilson">Dr. James Wilson — Orthopedic</option>
+        </select>
+      </div>
+      <div class="form-group" id="apptPatientGroup">
+        <label class="form-label">Select Patient</label>
+        <select class="form-input" id="apptPatient">
+          <option value="Alice Brown">Alice Brown</option>
+          <option value="Bob Martinez">Bob Martinez</option>
+          <option value="Carol White">Carol White</option>
+          <option value="David Lee">David Lee</option>
+        </select>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-input" id="apptDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <select class="form-input" id="apptTime">
+            <option>09:00 AM</option><option>09:30 AM</option>
+            <option>10:00 AM</option><option>10:30 AM</option>
+            <option>11:00 AM</option><option>02:00 PM</option>
+            <option>02:30 PM</option><option>03:00 PM</option>
+            <option>04:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reason for Visit</label>
+        <textarea class="form-input" id="apptReason" placeholder="Describe your symptoms or reason..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-input" id="apptType">
+          <option>General Consultation</option>
+          <option>Follow-up</option>
+          <option>Emergency</option>
+          <option>Routine Check-up</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('appointmentModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="bookAppointment()">✅ Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prescription Modal -->
+<div class="modal-overlay" id="prescriptionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">💊 Write Prescription</div>
+      <button class="close-btn" onclick="closeModal('prescriptionModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Patient Name</label>
+        <input type="text" class="form-input" id="rxPatient" placeholder="Patient name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Diagnosis</label>
+        <input type="text" class="form-input" id="rxDiagnosis" placeholder="e.g. Hypertension, Migraine">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Medications</label>
+        <textarea class="form-input" id="rxMeds" placeholder="e.g.&#10;Paracetamol 500mg — twice daily&#10;Amoxicillin 250mg — thrice daily"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Instructions / Notes</label>
+        <textarea class="form-input" id="rxNotes" placeholder="Special instructions, diet, follow-up..."></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Duration</label>
+          <input type="text" class="form-input" id="rxDuration" placeholder="e.g. 7 days">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Follow-up</label>
+          <input type="date" class="form-input" id="rxFollowup">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('prescriptionModal')">Cancel</button>
+      <button class="btn btn-green" onclick="savePrescription()">💊 Save Prescription</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invoice Modal -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title">🧾 Generate Invoice</div>
+      <button class="close-btn" onclick="closeModal('invoiceModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Patient</label>
+          <select class="form-input" id="invPatient">
+            <option>Alice Brown</option><option>Bob Martinez</option>
+            <option>Carol White</option><option>David Lee</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Doctor</label>
+          <select class="form-input" id="invDoctor">
+            <option>Dr. Sarah Johnson</option><option>Dr. Michael Chen</option>
+            <option>Dr. Emily Davis</option><option>Dr. James Wilson</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Services</label>
+        <div id="invServices">
+          <div class="form-grid-2" style="margin-bottom:8px">
+            <input type="text" class="form-input" placeholder="Service name" value="Consultation">
+            <input type="number" class="form-input" placeholder="Amount ₹" value="500">
+          </div>
+          <div class="form-grid-2" style="margin-bottom:8px">
+            <input type="text" class="form-input" placeholder="Service name" value="Lab Tests">
+            <input type="number" class="form-input" placeholder="Amount ₹" value="800">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Status</label>
+        <select class="form-input" id="invStatus">
+          <option>Paid</option><option>Pending</option><option>Partial</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('invoiceModal')">Cancel</button>
+      <button class="btn btn-orange" onclick="generateInvoice()">🧾 Generate Invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Doctor Modal -->
+<div class="modal-overlay" id="addDoctorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Add New Doctor</div>
+      <button class="close-btn" onclick="closeModal('addDoctorModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="docName" placeholder="Dr. Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Specialization</label>
+          <select class="form-input" id="docSpec">
+            <option>Cardiologist</option><option>Neurologist</option>
+            <option>Pediatrician</option><option>Orthopedic</option>
+            <option>Dermatologist</option><option>General Physician</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="docEmail" placeholder="doctor@medicare.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-input" id="docPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Experience</label>
+          <input type="text" class="form-input" id="docExp" placeholder="e.g. 8 years">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Consultation Fee ₹</label>
+          <input type="number" class="form-input" id="docFee" placeholder="500">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addDoctorModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addDoctor()">➕ Add Doctor</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  DATA STORE
+// ══════════════════════════════════════════════════════
+
+const USERS = {
+  'admin@medicare.com':   { pass:'admin123',  role:'admin',   name:'Dr. Admin Kumar', avatar:'👑' },
+  'doctor@medicare.com':  { pass:'doctor123', role:'doctor',  name:'Dr. Sarah Johnson', avatar:'🩺', spec:'Cardiologist' },
+  'doctor2@medicare.com': { pass:'doctor123', role:'doctor',  name:'Dr. Michael Chen', avatar:'🩺', spec:'Neurologist' },
+  'patient@medicare.com': { pass:'patient123',role:'patient', name:'Alice Brown', avatar:'👤', age:28 },
+  'patient2@medicare.com':{ pass:'patient123',role:'patient', name:'Bob Martinez', avatar:'👤', age:35 },
+};
+
+const DB = {
+  doctors: [
+    { id:1, name:'Dr. Sarah Johnson', spec:'Cardiologist', email:'doctor@medicare.com', phone:'+91 98765 43210', exp:'12 years', fee:800, status:'Active', patients:42 },
+    { id:2, name:'Dr. Michael Chen',  spec:'Neurologist',  email:'doctor2@medicare.com',phone:'+91 87654 32109', exp:'8 years',  fee:900, status:'Active', patients:35 },
+    { id:3, name:'Dr. Emily Davis',   spec:'Pediatrician', email:'emily@medicare.com',  phone:'+91 76543 21098', exp:'6 years',  fee:600, status:'Active', patients:58 },
+    { id:4, name:'Dr. James Wilson',  spec:'Orthopedic',   email:'james@medicare.com',  phone:'+91 65432 10987', exp:'15 years', fee:1000,status:'Active', patients:29 },
+  ],
+  patients: [
+    { id:1, name:'Alice Brown',   age:28, blood:'O+', email:'patient@medicare.com',  phone:'+91 99887 76655', condition:'Hypertension',   lastVisit:'2025-02-10', status:'Active' },
+    { id:2, name:'Bob Martinez',  age:35, blood:'A+', email:'patient2@medicare.com', phone:'+91 88776 65544', condition:'Diabetes Type 2', lastVisit:'2025-02-08', status:'Active' },
+    { id:3, name:'Carol White',   age:42, blood:'B-', email:'carol@medicare.com',    phone:'+91 77665 54433', condition:'Arthritis',       lastVisit:'2025-02-05', status:'Active' },
+    { id:4, name:'David Lee',     age:19, blood:'AB+',email:'david@medicare.com',    phone:'+91 66554 43322', condition:'Asthma',          lastVisit:'2025-01-28', status:'Active' },
+  ],
+  appointments: [
+    { id:1, patient:'Alice Brown',  doctor:'Dr. Sarah Johnson', date:'2025-02-24', time:'10:00 AM', type:'Consultation',    status:'Confirmed', reason:'Chest pain follow-up' },
+    { id:2, patient:'Bob Martinez', doctor:'Dr. Michael Chen',  date:'2025-02-24', time:'11:30 AM', type:'Routine Check-up', status:'Confirmed', reason:'Headache and dizziness' },
+    { id:3, patient:'Carol White',  doctor:'Dr. James Wilson',  date:'2025-02-25', time:'02:00 PM', type:'Follow-up',        status:'Pending',   reason:'Knee pain check' },
+    { id:4, patient:'David Lee',    doctor:'Dr. Emily Davis',   date:'2025-02-25', time:'09:30 AM', type:'Emergency',        status:'Completed', reason:'Breathing difficulty' },
+    { id:5, patient:'Alice Brown',  doctor:'Dr. Sarah Johnson', date:'2025-02-26', time:'03:30 PM', type:'Follow-up',        status:'Pending',   reason:'BP monitoring' },
+  ],
+  prescriptions: [
+    { id:1, patient:'Alice Brown',  doctor:'Dr. Sarah Johnson', date:'2025-02-10', diagnosis:'Hypertension Stage 1', meds:'Amlodipine 5mg — Once daily\nEnalpril 10mg — Twice daily', notes:'Low sodium diet. Avoid stress. Walk 30 min daily.', duration:'30 days', followup:'2025-03-10' },
+    { id:2, patient:'Bob Martinez', doctor:'Dr. Michael Chen',  date:'2025-02-08', diagnosis:'Migraine',            meds:'Sumatriptan 50mg — As needed\nPropranolol 40mg — Once daily', notes:'Avoid bright lights. Rest in dark room.', duration:'14 days', followup:'2025-02-22' },
+    { id:3, patient:'David Lee',    doctor:'Dr. Emily Davis',   date:'2025-01-28', diagnosis:'Acute Asthma',        meds:'Salbutamol Inhaler — 2 puffs as needed\nFlticasone Inhaler — 1 puff twice daily', notes:'Always carry inhaler. Avoid cold air.', duration:'21 days', followup:'2025-02-18' },
+  ],
+  invoices: [
+    { id:'INV-001', patient:'Alice Brown',  doctor:'Dr. Sarah Johnson', date:'2025-02-10', services:['Consultation ₹800','ECG ₹500','Blood Test ₹400'], total:1700, status:'Paid' },
+    { id:'INV-002', patient:'Bob Martinez', doctor:'Dr. Michael Chen',  date:'2025-02-08', services:['Consultation ₹900','MRI Scan ₹3500'],            total:4400, status:'Paid' },
+    { id:'INV-003', patient:'Carol White',  doctor:'Dr. James Wilson',  date:'2025-02-05', services:['Consultation ₹1000','X-Ray ₹600'],                total:1600, status:'Pending' },
+    { id:'INV-004', patient:'David Lee',    doctor:'Dr. Emily Davis',   date:'2025-01-28', services:['Emergency ₹2000','Nebulization ₹500'],            total:2500, status:'Paid' },
+  ],
+};
+
+let currentUser = null;
+let currentView = '';
+
+// ══════════════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════════════
+
+let selectedRole = 'admin';
+
+function selectRole(role, btn) {
+  selectedRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const hints = {
+    admin:   '<strong>👑 Admin Login:</strong><br>Email: admin@medicare.com<br>Password: admin123',
+    doctor:  '<strong>🩺 Doctor Login:</strong><br>Email: doctor@medicare.com<br>Password: doctor123',
+    patient: '<strong>👤 Patient Login:</strong><br>Email: patient@medicare.com<br>Password: patient123',
+  };
+  const emails = { admin:'admin@medicare.com', doctor:'doctor@medicare.com', patient:'patient@medicare.com' };
+  const passes = { admin:'admin123', doctor:'doctor123', patient:'patient123' };
+  document.getElementById('loginHint').innerHTML = hints[role];
+  document.getElementById('loginEmail').value = emails[role];
+  document.getElementById('loginPassword').value = passes[role];
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPassword').value.trim();
+  const errEl = document.getElementById('loginError');
+
+  const user = USERS[email];
+  if (!user || user.pass !== pass) {
+    errEl.textContent = '❌ Invalid email or password. Please try again.';
+    errEl.style.display = 'flex';
+    return;
+  }
+  if (user.role !== selectedRole) {
+    errEl.textContent = `❌ This account is a ${user.role}, but you selected ${selectedRole}.`;
+    errEl.style.display = 'flex';
+    return;
+  }
+
+  currentUser = { ...user, email };
+  errEl.style.display = 'none';
+
+  // Simulate JWT token generation
+  const token = btoa(JSON.stringify({ email, role: user.role, exp: Date.now() + 3600000 }));
+  sessionStorage.setItem('hms_token', token);
+  sessionStorage.setItem('hms_user', JSON.stringify(currentUser));
+
+  showToast('✅ Logged in successfully! JWT token issued.', 'success');
+  launchApp();
+}
+
+function doLogout() {
+  sessionStorage.removeItem('hms_token');
+  sessionStorage.removeItem('hms_user');
+  currentUser = null;
+  document.getElementById('loginPage').classList.add('active');
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('appPage').style.display = 'none';
+  showToast('👋 Signed out. See you soon!');
+}
+
+// ══════════════════════════════════════════════════════
+//  APP INIT
+// ══════════════════════════════════════════════════════
+
+function launchApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('appPage').style.display = 'flex';
+
+  // Set sidebar user info
+  document.getElementById('sidebarAvatar').textContent = currentUser.avatar;
+  document.getElementById('sidebarName').textContent = currentUser.name;
+  const badgeEl = document.getElementById('sidebarBadge');
+  badgeEl.textContent = currentUser.role.toUpperCase();
+  badgeEl.className = 'user-role-badge badge-' + currentUser.role;
+
+  buildNav();
+  navigateTo('dashboard');
+}
+
+function buildNav() {
+  const navs = {
+    admin: [
+      { icon:'📊', label:'Dashboard',    view:'dashboard' },
+      { icon:'🩺', label:'Doctors',      view:'doctors' },
+      { icon:'👥', label:'Patients',     view:'patients' },
+      { icon:'📅', label:'Appointments', view:'appointments' },
+      { icon:'💊', label:'Prescriptions',view:'prescriptions' },
+      { icon:'🧾', label:'Billing',      view:'billing' },
+      { icon:'⚙️', label:'System Info',  view:'system' },
+    ],
+    doctor: [
+      { icon:'📊', label:'My Dashboard', view:'dashboard' },
+      { icon:'📅', label:'Appointments', view:'appointments' },
+      { icon:'👥', label:'My Patients',  view:'patients' },
+      { icon:'💊', label:'Prescriptions',view:'prescriptions' },
+    ],
+    patient: [
+      { icon:'🏠', label:'My Health',    view:'dashboard' },
+      { icon:'📅', label:'Book / View Appointments', view:'appointments' },
+      { icon:'💊', label:'My Prescriptions', view:'prescriptions' },
+      { icon:'🧾', label:'My Bills',     view:'billing' },
+    ],
+  };
+
+  const nav = navs[currentUser.role];
+  const el = document.getElementById('sidebarNav');
+  el.innerHTML = nav.map(n => `
+    <div class="nav-item" id="nav-${n.view}" onclick="navigateTo('${n.view}')">
+      <span class="nav-icon">${n.icon}</span>
+      <span>${n.label}</span>
+    </div>
+  `).join('');
+}
+
+function navigateTo(view) {
+  currentView = view;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + view);
+  if (navEl) navEl.classList.add('active');
+
+  const titles = {
+    dashboard:'Dashboard', doctors:'Doctor Management', patients:'Patient Management',
+    appointments:'Appointments', prescriptions:'Prescriptions',
+    billing:'Billing & Invoices', system:'System Information'
+  };
+  document.getElementById('topbarTitle').textContent = titles[view] || view;
+
+  const renderers = {
+    dashboard: renderDashboard,
+    doctors: renderDoctors,
+    patients: renderPatients,
+    appointments: renderAppointments,
+    prescriptions: renderPrescriptions,
+    billing: renderBilling,
+    system: renderSystem,
+  };
+
+  if (renderers[view]) {
+    document.getElementById('contentArea').innerHTML = '';
+    renderers[view]();
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════════════
+
+function renderDashboard() {
+  const role = currentUser.role;
+  const el = document.getElementById('contentArea');
+
+  if (role === 'admin') {
+    const totalRev = DB.invoices.reduce((s,i) => s + (i.status==='Paid'?i.total:0), 0);
+    el.innerHTML = `
+      <div class="alert alert-info">⚡ Dashboard statistics loaded from <strong>Redis cache</strong> — Response time: <strong>2ms</strong> (vs ~120ms DB)</div>
+      <div class="stats-grid">
+        <div class="stat-card" style="animation-delay:0s">
+          <div class="stat-icon" style="background:#eff6ff">🩺</div>
+          <div><div class="stat-val">${DB.doctors.length}</div><div class="stat-label">Total Doctors</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:0.1s">
+          <div class="stat-icon" style="background:#f0fdf4">👥</div>
+          <div><div class="stat-val">${DB.patients.length}</div><div class="stat-label">Total Patients</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:0.2s">
+          <div class="stat-icon" style="background:#fff7ed">📅</div>
+          <div><div class="stat-val">${DB.appointments.filter(a=>a.status==='Confirmed').length}</div><div class="stat-label">Today's Appointments</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:0.3s">
+          <div class="stat-icon" style="background:#f0fdf4">💰</div>
+          <div><div class="stat-val">₹${(totalRev/1000).toFixed(1)}k</div><div class="stat-label">Total Revenue</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">📅 Today's Appointments</span></div>
+          <div class="card-body" style="padding:0">
+            ${DB.appointments.slice(0,4).map(a=>`
+              <div style="padding:14px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px">
+                <div style="width:36px;height:36px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:16px">👤</div>
+                <div style="flex:1">
+                  <div style="font-weight:700;font-size:13px">${a.patient}</div>
+                  <div style="font-size:12px;color:var(--gray-500)">${a.doctor} · ${a.time}</div>
+                </div>
+                <span class="badge ${a.status==='Confirmed'?'badge-green':a.status==='Pending'?'badge-orange':'badge-gray'}">${a.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">📊 Revenue Breakdown</span></div>
+          <div class="card-body">
+            ${DB.invoices.map(inv=>`
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:600;margin-bottom:4px">${inv.patient}</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:${Math.min(100,(inv.total/5000)*100)}%;background:${inv.status==='Paid'?'var(--green)':'var(--orange)'}"></div>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:13px">
+                  <div style="font-weight:700">₹${inv.total.toLocaleString()}</div>
+                  <span class="badge ${inv.status==='Paid'?'badge-green':'badge-orange'}">${inv.status}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (role === 'doctor') {
+    const myAppts = DB.appointments.filter(a => a.doctor === currentUser.name);
+    el.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon" style="background:#eff6ff">📅</div><div><div class="stat-val">${myAppts.length}</div><div class="stat-label">My Appointments</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#f0fdf4">👥</div><div><div class="stat-val">${DB.doctors.find(d=>d.name===currentUser.name)?.patients||0}</div><div class="stat-label">My Patients</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fff7ed">💊</div><div><div class="stat-val">${DB.prescriptions.filter(p=>p.doctor===currentUser.name).length}</div><div class="stat-label">Prescriptions</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#f5f3ff">⭐</div><div><div class="stat-val">4.9</div><div class="stat-label">Patient Rating</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📅 My Upcoming Appointments</span>
+          <button class="btn btn-sm btn-primary" onclick="openModal('appointmentModal')">+ New</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          ${myAppts.length ? myAppts.map(a=>`
+            <div style="padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:14px">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>
+              <div style="flex:1">
+                <div style="font-weight:700">${a.patient}</div>
+                <div style="font-size:12px;color:var(--gray-500)">${a.date} · ${a.time} · ${a.type}</div>
+                <div style="font-size:12px;color:var(--gray-700);margin-top:2px">${a.reason}</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <span class="badge ${a.status==='Confirmed'?'badge-green':a.status==='Pending'?'badge-orange':'badge-gray'}">${a.status}</span>
+                <button class="btn btn-sm btn-ghost" onclick="openPrescriptionFor('${a.patient}')">💊 Rx</button>
+              </div>
+            </div>
+          `).join('') : '<div class="empty-state"><div class="empty-icon">📅</div><p>No appointments yet</p></div>'}
+        </div>
+      </div>
+    `;
+  } else {
+    // Patient dashboard
+    const myAppts = DB.appointments.filter(a => a.patient === currentUser.name);
+    const myRx    = DB.prescriptions.filter(p => p.patient === currentUser.name);
+    const myInv   = DB.invoices.filter(i => i.patient === currentUser.name);
+    el.innerHTML = `
+      <div class="alert alert-success">👋 Welcome back, <strong>${currentUser.name}</strong>! Your health summary is below.</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon" style="background:#eff6ff">📅</div><div><div class="stat-val">${myAppts.length}</div><div class="stat-label">My Appointments</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#f0fdf4">💊</div><div><div class="stat-val">${myRx.length}</div><div class="stat-label">Prescriptions</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#fff7ed">🧾</div><div><div class="stat-val">${myInv.length}</div><div class="stat-label">Invoices</div></div></div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn btn-primary" onclick="navigateTo('appointments')">📅 Book Appointment</button>
+        <button class="btn btn-ghost" onclick="navigateTo('prescriptions')">💊 View Prescriptions</button>
+        <button class="btn btn-ghost" onclick="navigateTo('billing')">🧾 My Bills</button>
+      </div>
+
+      ${myAppts.length ? `
+      <div class="card">
+        <div class="card-header"><span class="card-title">📅 Upcoming Appointments</span></div>
+        <div class="card-body" style="padding:0">
+          ${myAppts.slice(0,3).map(a=>`
+            <div style="padding:14px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:18px">🩺</div>
+              <div style="flex:1">
+                <div style="font-weight:700">${a.doctor}</div>
+                <div style="font-size:12px;color:var(--gray-500)">${a.date} · ${a.time} · ${a.type}</div>
+              </div>
+              <span class="badge ${a.status==='Confirmed'?'badge-green':a.status==='Pending'?'badge-orange':'badge-gray'}">${a.status}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+    `;
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  DOCTORS
+// ══════════════════════════════════════════════════════
+
+function renderDoctors() {
+  const el = document.getElementById('contentArea');
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🩺 Doctor Management</span>
+        ${currentUser.role==='admin'?'<button class="btn btn-primary btn-sm" onclick="openModal(\'addDoctorModal\')">➕ Add Doctor</button>':''}
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Doctor</th><th>Specialization</th><th>Contact</th>
+            <th>Experience</th><th>Fee</th><th>Patients</th><th>Status</th>
+            ${currentUser.role==='admin'?'<th>Actions</th>':''}
+          </tr></thead>
+          <tbody>
+            ${DB.doctors.map(d=>`
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:18px">🩺</div>
+                    <div><div style="font-weight:700">${d.name}</div><div style="font-size:11px;color:var(--gray-400)">${d.email}</div></div>
+                  </div>
+                </td>
+                <td><span class="badge badge-blue">${d.spec}</span></td>
+                <td style="font-size:12px">${d.phone}</td>
+                <td>${d.exp}</td>
+                <td style="font-weight:700;color:var(--green)">₹${d.fee}</td>
+                <td>${d.patients}</td>
+                <td><span class="badge badge-green">${d.status}</span></td>
+                ${currentUser.role==='admin'?`
+                  <td><div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-ghost" onclick="showToast('✏️ Edit doctor feature')">Edit</button>
+                    <button class="btn btn-sm btn-red" onclick="removeDoctor(${d.id})">Remove</button>
+                  </div></td>
+                `:''}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function removeDoctor(id) {
+  if(confirm('Remove this doctor from the system?')) {
+    DB.doctors = DB.doctors.filter(d=>d.id!==id);
+    showToast('🗑️ Doctor removed from system','error');
+    renderDoctors();
+  }
+}
+
+function addDoctor() {
+  const name = document.getElementById('docName').value.trim();
+  if (!name) { showToast('Please enter doctor name','error'); return; }
+  DB.doctors.push({
+    id: DB.doctors.length+1,
+    name: name.startsWith('Dr.')?name:'Dr. '+name,
+    spec: document.getElementById('docSpec').value,
+    email: document.getElementById('docEmail').value||'new@medicare.com',
+    phone: document.getElementById('docPhone').value||'—',
+    exp: document.getElementById('docExp').value||'1 year',
+    fee: parseInt(document.getElementById('docFee').value)||500,
+    status:'Active',patients:0
+  });
+  closeModal('addDoctorModal');
+  showToast('✅ Doctor added successfully!','success');
+  renderDoctors();
+}
+
+// ══════════════════════════════════════════════════════
+//  PATIENTS
+// ══════════════════════════════════════════════════════
+
+function renderPatients() {
+  const el = document.getElementById('contentArea');
+  const list = currentUser.role==='doctor'
+    ? DB.patients.filter(p => DB.appointments.some(a=>a.doctor===currentUser.name&&a.patient===p.name))
+    : DB.patients;
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">👥 Patient Records</span>
+        <span style="font-size:12px;color:var(--gray-400)">${list.length} patients</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Patient</th><th>Age / Blood</th><th>Condition</th>
+            <th>Last Visit</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody>
+            ${list.map(p=>`
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>
+                    <div><div style="font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--gray-400)">${p.email}</div></div>
+                  </div>
+                </td>
+                <td>${p.age} yrs &nbsp;<span class="badge badge-red">${p.blood}</span></td>
+                <td><span class="badge badge-orange">${p.condition}</span></td>
+                <td style="font-size:12px">${p.lastVisit}</td>
+                <td><span class="badge badge-green">${p.status}</span></td>
+                <td>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-outline" onclick="openPrescriptionFor('${p.name}')">💊 Rx</button>
+                    <button class="btn btn-sm btn-ghost" onclick="showToast('📋 Viewing full history for ${p.name}')">History</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════════════
+//  APPOINTMENTS
+// ══════════════════════════════════════════════════════
+
+function renderAppointments() {
+  const el = document.getElementById('contentArea');
+  let list = DB.appointments;
+  if (currentUser.role === 'doctor')  list = list.filter(a=>a.doctor===currentUser.name);
+  if (currentUser.role === 'patient') list = list.filter(a=>a.patient===currentUser.name);
+
+  const canBook = currentUser.role !== 'doctor';
+  // Hide patient selector for patient role
+  const patientField = document.getElementById('apptPatientGroup');
+
+  el.innerHTML = `
+    ${currentUser.role==='patient'?`<div class="alert alert-info">📅 You can book appointments with any available doctor. Your upcoming appointments are shown below.</div>`:''}
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📅 Appointments</span>
+        ${canBook?'<button class="btn btn-primary btn-sm" onclick="prepareApptModal()">📅 Book Appointment</button>':''}
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            ${currentUser.role!=='patient'?'<th>Patient</th>':''}
+            ${currentUser.role!=='doctor'?'<th>Doctor</th>':''}
+            <th>Date & Time</th><th>Type</th><th>Reason</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody>
+            ${list.length ? list.map(a=>`
+              <tr>
+                ${currentUser.role!=='patient'?`<td><div style="font-weight:600">${a.patient}</div></td>`:''}
+                ${currentUser.role!=='doctor'?`<td><div style="font-weight:600">${a.doctor}</div></td>`:''}
+                <td><div style="font-weight:600">${a.date}</div><div style="font-size:11px;color:var(--gray-400)">${a.time}</div></td>
+                <td><span class="badge badge-blue">${a.type}</span></td>
+                <td style="max-width:180px;font-size:12px">${a.reason}</td>
+                <td>
+                  <select class="form-input" style="padding:5px 10px;font-size:12px;min-width:110px" onchange="updateApptStatus(${a.id},this.value)">
+                    <option ${a.status==='Confirmed'?'selected':''}>Confirmed</option>
+                    <option ${a.status==='Pending'?'selected':''}>Pending</option>
+                    <option ${a.status==='Completed'?'selected':''}>Completed</option>
+                    <option ${a.status==='Cancelled'?'selected':''}>Cancelled</option>
+                  </select>
+                </td>
+                <td>
+                  <div style="display:flex;gap:6px">
+                    ${currentUser.role==='doctor'?`<button class="btn btn-sm btn-green" onclick="openPrescriptionFor('${a.patient}')">💊 Rx</button>`:''}
+                    <button class="btn btn-sm btn-red" onclick="cancelAppt(${a.id})">Cancel</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('') : `<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📅</div><p>No appointments found</p></div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function prepareApptModal() {
+  // Hide patient selector for patient role
+  const pg = document.getElementById('apptPatientGroup');
+  if (pg) pg.style.display = currentUser.role==='patient' ? 'none' : 'block';
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('apptDate').value = today;
+  openModal('appointmentModal');
+}
+
+function updateApptStatus(id, status) {
+  const a = DB.appointments.find(a=>a.id===id);
+  if (a) { a.status = status; showToast(`✅ Appointment status updated to ${status}`, 'success'); }
+}
+
+function cancelAppt(id) {
+  if(confirm('Cancel this appointment?')) {
+    DB.appointments = DB.appointments.filter(a=>a.id!==id);
+    showToast('🗑️ Appointment cancelled','error');
+    renderAppointments();
+  }
+}
+
+function bookAppointment() {
+  const doctor  = document.getElementById('apptDoctor').value;
+  const patient = currentUser.role==='patient' ? currentUser.name : document.getElementById('apptPatient').value;
+  const date    = document.getElementById('apptDate').value;
+  const time    = document.getElementById('apptTime').value;
+  const reason  = document.getElementById('apptReason').value || 'General visit';
+  const type    = document.getElementById('apptType').value;
+
+  if (!date) { showToast('Please select a date','error'); return; }
+
+  DB.appointments.push({ id: DB.appointments.length+1, patient, doctor, date, time, type, status:'Confirmed', reason });
+  closeModal('appointmentModal');
+  showToast('✅ Appointment booked successfully!','success');
+  renderAppointments();
+}
+
+// ══════════════════════════════════════════════════════
+//  PRESCRIPTIONS
+// ══════════════════════════════════════════════════════
+
+function renderPrescriptions() {
+  const el = document.getElementById('contentArea');
+  let list = DB.prescriptions;
+  if (currentUser.role==='doctor')  list = list.filter(p=>p.doctor===currentUser.name);
+  if (currentUser.role==='patient') list = list.filter(p=>p.patient===currentUser.name);
+
+  el.innerHTML = `
+    ${currentUser.role==='patient'?`<div class="alert alert-info">💊 Your prescriptions are shown below. Always follow doctor's instructions.</div>`:''}
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">💊 Prescriptions</span>
+        ${currentUser.role!=='patient'?'<button class="btn btn-primary btn-sm" onclick="openModal(\'prescriptionModal\')">+ New Prescription</button>':''}
+      </div>
+      <div class="card-body" style="padding:0">
+        ${list.length ? list.map(rx=>`
+          <div style="padding:20px 24px;border-bottom:1px solid var(--gray-100)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px">
+              <div>
+                <div style="font-size:16px;font-weight:800">${rx.patient}</div>
+                <div style="font-size:12px;color:var(--gray-500)">${rx.doctor} · ${rx.date}</div>
+                <span class="badge badge-orange" style="margin-top:6px">${rx.diagnosis}</span>
+              </div>
+              <div style="text-align:right;font-size:12px;color:var(--gray-400)">
+                Follow-up: <strong style="color:var(--gray-700)">${rx.followup||'—'}</strong>
+              </div>
+            </div>
+            <div style="background:var(--blue-light);border-radius:8px;padding:14px;border-left:3px solid var(--blue)">
+              <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;margin-bottom:8px">MEDICATIONS</div>
+              ${rx.meds.split('\n').map(m=>`<div style="font-size:13px;padding:4px 0;border-bottom:1px solid rgba(37,99,235,0.1)">💊 ${m}</div>`).join('')}
+            </div>
+            ${rx.notes?`<div style="margin-top:10px;font-size:12px;color:var(--gray-600);background:var(--gray-50);padding:10px 14px;border-radius:8px">📝 ${rx.notes}</div>`:''}
+            ${currentUser.role!=='patient'?`
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn btn-sm btn-ghost" onclick="showToast('🖨️ Printing prescription...')">🖨️ Print</button>
+                <button class="btn btn-sm btn-red" onclick="deleteRx(${rx.id})">🗑️ Delete</button>
+              </div>
+            `:''}
+          </div>
+        `).join('') : `<div class="empty-state"><div class="empty-icon">💊</div><p>No prescriptions found</p></div>`}
+      </div>
+    </div>
+  `;
+}
+
+function openPrescriptionFor(patient) {
+  document.getElementById('rxPatient').value = patient;
+  openModal('prescriptionModal');
+}
+
+function savePrescription() {
+  const patient = document.getElementById('rxPatient').value.trim();
+  if (!patient) { showToast('Enter patient name','error'); return; }
+  DB.prescriptions.push({
+    id: DB.prescriptions.length+1,
+    patient,
+    doctor: currentUser.name,
+    date: new Date().toISOString().split('T')[0],
+    diagnosis: document.getElementById('rxDiagnosis').value||'General',
+    meds: document.getElementById('rxMeds').value||'As prescribed',
+    notes: document.getElementById('rxNotes').value,
+    duration: document.getElementById('rxDuration').value,
+    followup: document.getElementById('rxFollowup').value,
+  });
+  closeModal('prescriptionModal');
+  showToast('💊 Prescription saved!','success');
+  renderPrescriptions();
+}
+
+function deleteRx(id) {
+  if(confirm('Delete this prescription?')) {
+    DB.prescriptions = DB.prescriptions.filter(r=>r.id!==id);
+    showToast('🗑️ Prescription deleted','error');
+    renderPrescriptions();
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  BILLING
+// ══════════════════════════════════════════════════════
+
+function renderBilling() {
+  const el = document.getElementById('contentArea');
+  let list = DB.invoices;
+  if (currentUser.role==='patient') list = list.filter(i=>i.patient===currentUser.name);
+
+  const totalPaid = list.filter(i=>i.status==='Paid').reduce((s,i)=>s+i.total,0);
+  const totalPend = list.filter(i=>i.status==='Pending').reduce((s,i)=>s+i.total,0);
+
+  el.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:#f0fdf4">✅</div><div><div class="stat-val">₹${totalPaid.toLocaleString()}</div><div class="stat-label">Total Paid</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fff7ed">⏳</div><div><div class="stat-val">₹${totalPend.toLocaleString()}</div><div class="stat-label">Pending</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#eff6ff">🧾</div><div><div class="stat-val">${list.length}</div><div class="stat-label">Total Invoices</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🧾 Invoices</span>
+        ${currentUser.role==='admin'?'<button class="btn btn-primary btn-sm" onclick="openModal(\'invoiceModal\')">🧾 New Invoice</button>':''}
+      </div>
+      <div class="table-wrap">
+        <table class="invoice-table">
+          <thead><tr>
+            <th>Invoice ID</th><th>Patient</th><th>Doctor</th>
+            <th>Date</th><th>Services</th><th>Total</th><th>Status</th>
+            ${currentUser.role==='admin'?'<th>Actions</th>':''}
+          </tr></thead>
+          <tbody>
+            ${list.map(inv=>`
+              <tr>
+                <td style="font-family:monospace;font-weight:700;color:var(--blue)">${inv.id}</td>
+                <td style="font-weight:600">${inv.patient}</td>
+                <td style="font-size:12px">${inv.doctor}</td>
+                <td style="font-size:12px">${inv.date}</td>
+                <td style="font-size:12px;color:var(--gray-500)">${inv.services.join('<br>')}</td>
+                <td style="font-weight:800;color:var(--gray-900)">₹${inv.total.toLocaleString()}</td>
+                <td>
+                  <select class="form-input" style="padding:5px 10px;font-size:12px;min-width:100px" onchange="updateInvStatus('${inv.id}',this.value)">
+                    <option ${inv.status==='Paid'?'selected':''}>Paid</option>
+                    <option ${inv.status==='Pending'?'selected':''}>Pending</option>
+                    <option ${inv.status==='Partial'?'selected':''}>Partial</option>
+                  </select>
+                </td>
+                ${currentUser.role==='admin'?`
+                  <td>
+                    <button class="btn btn-sm btn-ghost" onclick="showToast('🖨️ Printing invoice ${inv.id}...')">🖨️</button>
+                  </td>
+                `:''}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function updateInvStatus(id, status) {
+  const inv = DB.invoices.find(i=>i.id===id);
+  if (inv) { inv.status = status; showToast(`✅ Invoice ${id} marked as ${status}`, 'success'); }
+}
+
+function generateInvoice() {
+  const patient = document.getElementById('invPatient').value;
+  const doctor  = document.getElementById('invDoctor').value;
+  const status  = document.getElementById('invStatus').value;
+  const id = 'INV-' + String(DB.invoices.length+1).padStart(3,'0');
+  DB.invoices.push({ id, patient, doctor, date: new Date().toISOString().split('T')[0], services:['Consultation ₹800'], total:800, status });
+  closeModal('invoiceModal');
+  showToast('🧾 Invoice generated: ' + id, 'success');
+  renderBilling();
+}
+
+// ══════════════════════════════════════════════════════
+//  SYSTEM INFO
+// ══════════════════════════════════════════════════════
+
+function renderSystem() {
+  const el = document.getElementById('contentArea');
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="card">
+        <div class="card-header"><span class="card-title">⚙️ Tech Stack</span></div>
+        <div class="card-body">
+          ${[
+            ['Backend','Django + Django REST Framework','badge-blue'],
+            ['Database','PostgreSQL 15','badge-blue'],
+            ['Cache','Redis 7.0','badge-red'],
+            ['Server','Gunicorn (4 workers)','badge-green'],
+            ['Auth','JWT (access + refresh tokens)','badge-purple'],
+            ['Deploy','Docker + Render','badge-orange'],
+            ['Static','Whitenoise CDN','badge-gray'],
+          ].map(([label,val,cls])=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+              <span style="font-weight:600;font-size:13px">${label}</span>
+              <span class="badge ${cls}">${val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">📊 Performance Stats</span></div>
+        <div class="card-body">
+          <div class="alert alert-success">⚡ Redis cache hit rate: <strong>94%</strong> — dashboard loads in 2ms</div>
+          ${[
+            ['API Response Time','18ms avg','100%','var(--green)'],
+            ['Cache Hit Rate','94%','94%','var(--blue)'],
+            ['DB Query Time','8ms avg','85%','var(--orange)'],
+            ['Uptime','99.9%','100%','var(--purple)'],
+          ].map(([label,val,pct,color])=>`
+            <div style="margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:13px;font-weight:600">${label}</span>
+                <span style="font-size:13px;color:var(--gray-500)">${val}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct};background:${color}"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🔐 Security Features</span></div>
+        <div class="card-body">
+          ${[
+            ['✅','JWT Authentication','Access + refresh token rotation'],
+            ['✅','Role-Based Access Control','Admin / Doctor / Patient scopes'],
+            ['✅','Environment Variables','No secrets in source code'],
+            ['✅','DEBUG = False','Production mode active'],
+            ['✅','Secure DB Connection','SSL-enforced PostgreSQL'],
+            ['✅','CORS Protection','Allowed origins whitelist'],
+          ].map(([icon,title,desc])=>`
+            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+              <span style="font-size:16px">${icon}</span>
+              <div>
+                <div style="font-weight:700;font-size:13px">${title}</div>
+                <div style="font-size:12px;color:var(--gray-400)">${desc}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🚀 Future Roadmap</span></div>
+        <div class="card-body">
+          ${[
+            ['🔄','Load Balancing','Nginx upstream, horizontal scale'],
+            ['🗄️','DB Read Replicas','Route reads to PostgreSQL replicas'],
+            ['⚡','Redis Clustering','Multi-node cache for HA'],
+            ['📧','Celery Async Tasks','Email alerts, PDF generation'],
+            ['🌐','CDN Integration','CloudFront for static assets'],
+          ].map(([icon,title,desc])=>`
+            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+              <span style="font-size:20px">${icon}</span>
+              <div>
+                <div style="font-weight:700;font-size:13px">${title}</div>
+                <div style="font-size:12px;color:var(--gray-400)">${desc}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════════════════
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=>{ t.className = 'toast'; }, 3000);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// Auto-login if session exists
+window.addEventListener('load', () => {
+  const saved = sessionStorage.getItem('hms_user');
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    launchApp();
+  }
+});
+</script>
+</body>
+</html>
